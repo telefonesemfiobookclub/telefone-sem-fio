@@ -16,8 +16,8 @@
   --overlay-verde: rgba(227, 245, 238, 0.86);
   --overlay-rodape: rgba(48, 36, 95, 0.72);
   --overlay-card-branco: rgba(255, 255, 255, 0.90);
-  --img-listras: url("bg_pink_stripes.png");
-  --img-selos: url("bg_white_circles.png");
+  --img-listras: url("bg-pink-stripes.png");
+  --img-selos: url("bg-white-circles.png");
   --img-telefone: url("bg-telefone.png");
   --img-coletiva: url("bg.jpg");
 }
