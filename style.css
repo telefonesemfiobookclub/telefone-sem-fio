@@ -15,6 +15,7 @@
   --overlay-claro: rgba(251, 248, 245, 0.88);
   --overlay-verde: rgba(227, 245, 238, 0.86);
   --overlay-rodape: rgba(48, 36, 95, 0.72);
+  --overlay-card-branco: rgba(255, 255, 255, 0.90);
   --img-listras: url("bg_pink_stripes.png");
   --img-selos: url("bg_white_circles.png");
   --img-telefone: url("bg-telefone.png");
@@ -38,6 +39,7 @@ body.modo-escuro {
   --overlay-claro: rgba(21, 18, 37, 0.87);
   --overlay-verde: rgba(23, 48, 42, 0.88);
   --overlay-rodape: rgba(21, 18, 37, 0.80);
+  --overlay-card-branco: rgba(32, 27, 53, 0.92);
 }
 
 *, *::before, *::after {
@@ -241,17 +243,54 @@ img { max-width: 100%; display: block; }
 .titulo-secao h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.15; color: var(--roxo); margin: 10px 0 14px; }
 .titulo-secao p { color: var(--texto-claro); font-size: 1rem; }
 
-/* CARTÕES & RESUMOS */
+/* CARTÕES & RESUMOS (BRANCO COM CÍRCULOS/SELOS) */
 .cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .cartoes-2 { grid-template-columns: repeat(2, 1fr); }
 
-.cartao {
-  padding: 28px;
+.cartao,
+.livro,
+.contato-item,
+.livro-detalhado,
+.historico-card,
+.agenda-card,
+details.regra-item {
+  position: relative;
+  overflow: hidden;
   background-color: var(--branco);
   border: 1px solid var(--borda);
-  border-radius: 20px;
   box-shadow: var(--sombra);
 }
+
+.cartao::before,
+.livro::before,
+.contato-item::before,
+.livro-detalhado::before,
+.historico-card::before,
+.agenda-card::before,
+details.regra-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--overlay-card-branco), var(--overlay-card-branco)), var(--img-selos);
+  background-repeat: repeat;
+  background-size: 240px auto;
+  opacity: 0.55;
+}
+
+.cartao > *,
+.livro > *,
+.contato-item > *,
+.livro-detalhado > *,
+.historico-card > *,
+.agenda-card > *,
+details.regra-item > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cartao { padding: 28px; border-radius: 20px; }
 
 .icone-cartao {
   width: 50px;
@@ -269,38 +308,19 @@ img { max-width: 100%; display: block; }
 .cartao p { color: var(--texto-claro); font-size: 0.95rem; }
 
 .resumo-regras { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-details.regra-item {
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: 16px;
-  padding: 16px 20px;
-}
+details.regra-item { border-radius: 16px; padding: 16px 20px; }
 details.regra-item summary { cursor: pointer; font-weight: 700; color: var(--roxo); }
 details.regra-item p { margin-top: 10px; color: var(--texto-claro); font-size: 0.93rem; }
 
 /* AGENDA 2027 */
 .agenda-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.agenda-card {
-  padding: 18px 20px;
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
-  border-left: 4px solid var(--rosa);
-  border-radius: 16px;
-}
+.agenda-card { padding: 18px 20px; border-left: 4px solid var(--rosa); border-radius: 16px; }
 .agenda-card strong { display: block; color: var(--roxo); margin-bottom: 4px; }
 .agenda-card span { color: var(--texto-claro); font-size: 0.92rem; }
 
 /* LEITURAS NA HOME */
 .livros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.livro {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: 20px;
-  padding: 22px;
-}
+.livro { display: flex; align-items: center; gap: 22px; border-radius: 20px; padding: 22px; }
 .livro-capa {
   flex-shrink: 0;
   width: 96px;
@@ -411,15 +431,7 @@ body.modo-escuro .frase-final::before {
 .frase-final > .container { position: relative; z-index: 1; }
 
 .contato-cartoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.contato-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 20px;
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: 16px;
-}
+.contato-item { display: flex; align-items: center; gap: 14px; padding: 20px; border-radius: 16px; }
 .contato-item > span {
   width: 46px;
   height: 46px;
@@ -478,10 +490,7 @@ body.pagina-leitura-coletiva footer {
   max-width: 860px;
   margin: 0 auto;
   padding: 36px;
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
   border-radius: 24px;
-  box-shadow: var(--sombra);
 }
 .capa-grande { width: 220px; height: 300px; border-radius: 12px; overflow: hidden; background-color: var(--lilas); }
 .capa-grande img { width: 100%; height: 100%; object-fit: contain; }
@@ -493,24 +502,18 @@ body.pagina-leitura-coletiva footer {
 .informacoes-livro { display: flex; gap: 18px; flex-wrap: wrap; color: var(--roxo); font-weight: 600; font-size: 0.9rem; }
 
 .historico-livros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.historico-card {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 22px;
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: 20px;
-}
+.historico-card { display: flex; align-items: center; gap: 20px; padding: 22px; border-radius: 20px; }
 .capa-historico { width: 120px; height: 170px; flex-shrink: 0; border-radius: 10px; overflow: hidden; background-color: var(--lilas); }
 .capa-historico img { width: 100%; height: 100%; object-fit: contain; }
 .historico-info span { font-size: 0.72rem; font-weight: 800; color: var(--roxo-claro); }
 .historico-info h3 { color: var(--roxo); margin: 6px 0 8px; }
 .historico-info p { color: var(--texto-claro); font-size: 0.92rem; }
 
-/* RODAPÉ (SOMENTE LISTRADO COM PELÍCULA DE LEITURA) */
-.rodape { position: relative; overflow: hidden; padding: 30px 0; color: #ffffff; }
-.rodape::before {
+/* RODAPÉ E ELEMENTOS ROXOS (LISTRADO ROSA) */
+.rodape,
+.encontro-card { position: relative; overflow: hidden; padding: 30px 0; color: #ffffff; }
+.rodape::before,
+.encontro-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -520,7 +523,8 @@ body.pagina-leitura-coletiva footer {
   background-repeat: repeat;
   background-size: 280px auto;
 }
-.rodape > .container { position: relative; z-index: 1; }
+.rodape > .container,
+.encontro-card > * { position: relative; z-index: 1; }
 .rodape-conteudo { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* RESPONSIVIDADE TABLET & CELULAR */
