@@ -1,4 +1,3 @@
-// MODO CLARO / ESCURO
 const botaoTema = document.getElementById("botao-tema");
 const iconeTema = document.getElementById("icone-tema");
 const textoTema = document.getElementById("texto-tema");
@@ -15,12 +14,10 @@ aplicarTema(localStorage.getItem("tema") || "claro");
 
 if (botaoTema) {
   botaoTema.addEventListener("click", () => {
-    const proximo = document.body.classList.contains("modo-escuro") ? "claro" : "escuro";
-    aplicarTema(proximo);
+    aplicarTema(document.body.classList.contains("modo-escuro") ? "claro" : "escuro");
   });
 }
 
-// MENU MOBILE
 const botaoMenu = document.getElementById("botao-menu");
 const menu = document.getElementById("menu");
 
@@ -30,7 +27,6 @@ if (botaoMenu && menu) {
     botaoMenu.setAttribute("aria-expanded", String(aberto));
     botaoMenu.textContent = aberto ? "✕" : "☰";
   });
-
   menu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       menu.classList.remove("menu-aberto");
@@ -40,14 +36,12 @@ if (botaoMenu && menu) {
   });
 }
 
-// CARROSSEL DINÂMICO
 const carrossel = document.getElementById("carrossel-encontros");
 if (carrossel) {
   const slides = Array.from(carrossel.querySelectorAll(".slide"));
   const indicadoresContainer = document.getElementById("carrossel-indicadores");
   const botaoAnterior = document.getElementById("carrossel-anterior");
   const botaoProximo = document.getElementById("carrossel-proximo");
-
   let slideAtual = 0;
   let intervalo;
 
@@ -58,17 +52,12 @@ if (carrossel) {
       dot.type = "button";
       dot.className = "indicador" + (idx === 0 ? " ativo" : "");
       dot.setAttribute("aria-label", `Ir para foto ${idx + 1}`);
-      dot.addEventListener("click", () => {
-        mostrarSlide(idx);
-        reiniciarIntervalo();
-      });
+      dot.addEventListener("click", () => { mostrarSlide(idx); reiniciarIntervalo(); });
       indicadoresContainer.appendChild(dot);
     });
   }
 
-  const indicadores = indicadoresContainer
-    ? Array.from(indicadoresContainer.querySelectorAll(".indicador"))
-    : [];
+  const indicadores = indicadoresContainer ? Array.from(indicadoresContainer.querySelectorAll(".indicador")) : [];
 
   function mostrarSlide(numero) {
     if (!slides.length) return;
@@ -81,9 +70,7 @@ if (carrossel) {
     clearInterval(intervalo);
     intervalo = setInterval(() => mostrarSlide(slideAtual + 1), 5000);
   }
-  function reiniciarIntervalo() {
-    iniciarIntervalo();
-  }
+  function reiniciarIntervalo() { iniciarIntervalo(); }
 
   if (botaoProximo) botaoProximo.addEventListener("click", () => { mostrarSlide(slideAtual + 1); reiniciarIntervalo(); });
   if (botaoAnterior) botaoAnterior.addEventListener("click", () => { mostrarSlide(slideAtual - 1); reiniciarIntervalo(); });
@@ -93,7 +80,6 @@ if (carrossel) {
   mostrarSlide(0);
   iniciarIntervalo();
 
-  // TELA CHEIA
   const visualizadorFoto = document.getElementById("visualizador-foto");
   const fotoAmpliada = document.getElementById("foto-ampliada");
   const fecharVisualizador = document.getElementById("fechar-visualizador");
@@ -113,14 +99,7 @@ if (carrossel) {
     visualizadorFoto.classList.remove("aberto");
     document.body.style.overflow = "";
   }
-
   if (fecharVisualizador) fecharVisualizador.addEventListener("click", fecharFoto);
-  if (visualizadorFoto) {
-    visualizadorFoto.addEventListener("click", (e) => {
-      if (e.target === visualizadorFoto) fecharFoto();
-    });
-  }
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") fecharFoto();
-  });
+  if (visualizadorFoto) visualizadorFoto.addEventListener("click", (e) => { if (e.target === visualizadorFoto) fecharFoto(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharFoto(); });
 }

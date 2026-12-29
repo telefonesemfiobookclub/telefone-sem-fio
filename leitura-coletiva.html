@@ -27,34 +27,30 @@
     </div>
   </header>
 
-  <main class="secao">
+  <main class="secao secao-branca-selos">
     <div class="container" style="max-width: 820px;">
-      <!-- BLOQUEIO POR SENHA -->
       <section id="gate-membros" class="cartao">
-        <span>ÁREA EXCLUSIVA</span>
+        <span class="etiqueta-livro">ÁREA EXCLUSIVA</span>
         <h2>Leitura Coletiva</h2>
-        <p>Espaço restrito às integrantes para conversar <strong>somente sobre o livro do mês</strong> (<em>Trono de Vidro</em>).</p>
+        <p>Espaço restrito às integrantes para conversar sobre <strong>Trono de Vidro</strong>.</p>
         <form id="form-senha" style="display:flex; gap:12px; margin-top:18px; flex-wrap:wrap;">
-          <input type="password" id="input-senha" placeholder="Digite a senha do clube" required style="flex:1; min-width:220px; padding:12px 14px; border-radius:10px; border:1px solid #ccc;">
+          <input type="password" id="input-senha" placeholder="Digite a senha do clube" required style="flex:1; min-width:220px; padding:12px 14px; border-radius:10px; border:1px solid var(--borda); background:var(--creme); color:var(--texto);">
           <button type="submit" class="botao botao-principal">Entrar</button>
         </form>
-        <p id="erro-senha" style="color:#c0392b; margin-top:10px; display:none;">Senha incorreta. Tente novamente.</p>
+        <p id="erro-senha" style="color:#c0392b; margin-top:10px; display:none;">Senha incorreta.</p>
       </section>
 
-      <!-- CONTEÚDO LIBERADO -->
       <section id="area-coletiva" style="display:none;">
-        <div class="cartao" style="margin-bottom:24px;">
+        <div class="cartao" style="margin-bottom:22px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
             <div>
-              <span>LIVRO DO MÊS</span>
-              <h2>Trono de Vidro — Leitura Coletiva</h2>
+              <span class="etiqueta-livro">LIVRO DO MÊS</span>
+              <h2>Trono de Vidro</h2>
             </div>
             <button id="btn-sair" class="botao-tema" type="button">Sair</button>
           </div>
-
-          <!-- PROGRESSO DE LEITURA -->
-          <div style="margin-top:20px;">
-            <label for="input-progresso"><strong>Meu progresso de leitura:</strong> <span id="valor-progresso">0%</span></label>
+          <div style="margin-top:18px;">
+            <label for="input-progresso"><strong>Meu progresso:</strong> <span id="valor-progresso">0%</span></label>
             <div style="display:flex; gap:12px; align-items:center; margin-top:8px; flex-wrap:wrap;">
               <input type="range" id="input-progresso" min="0" max="100" value="0" style="flex:1; min-width:180px;">
               <button id="btn-salvar-progresso" class="botao botao-secundario" type="button">Atualizar progresso</button>
@@ -62,16 +58,14 @@
           </div>
         </div>
 
-        <!-- NOVA PUBLICAÇÃO -->
-        <form id="form-post" class="cartao" style="margin-bottom:24px;">
-          <h3>Publicar sobre o livro do mês</h3>
-          <input type="text" id="autor-post" placeholder="Seu nome / apelido" required style="width:100%; padding:10px; margin:10px 0; border-radius:10px; border:1px solid #ccc;">
-          <textarea id="texto-post" rows="3" placeholder="Compartilhe um capítulo, teoria ou impressão (avise se tiver spoiler)..." required style="width:100%; padding:10px; margin-bottom:12px; border-radius:10px; border:1px solid #ccc;"></textarea>
+        <form id="form-post" class="cartao" style="margin-bottom:22px;">
+          <h3>Publicar sobre o livro</h3>
+          <input type="text" id="autor-post" placeholder="Seu nome" required style="width:100%; padding:10px; margin:10px 0; border-radius:10px; border:1px solid var(--borda); background:var(--creme); color:var(--texto);">
+          <textarea id="texto-post" rows="3" placeholder="Compartilhe uma impressão..." required style="width:100%; padding:10px; margin-bottom:12px; border-radius:10px; border:1px solid var(--borda); background:var(--creme); color:var(--texto);"></textarea>
           <button type="submit" class="botao botao-principal">Publicar</button>
         </form>
 
-        <!-- FEED -->
-        <div id="feed-posts" style="display:flex; flex-direction:column; gap:18px;"></div>
+        <div id="feed-posts" style="display:flex; flex-direction:column; gap:16px;"></div>
       </section>
     </div>
   </main>

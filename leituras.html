@@ -1,622 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Leituras | Telefone Sem Fio</title>
-
-    <link rel="shortcut icon" href="favicon-16x16.png" type="image/x-icon">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leituras | Telefone Sem Fio</title>
+  <link rel="shortcut icon" href="favicon-16x16.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo-texto">Telefone Sem Fio</a>
+      <button class="botao-menu" id="botao-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="menu" id="menu">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#clube">O Clube</a>
+        <a href="leituras.html">Leituras</a>
+        <a href="leitura-coletiva.html">Leitura Coletiva</a>
+        <a href="index.html#encontros">Encontros</a>
+        <a href="index.html#contato">Contato</a>
+      </nav>
+      <button id="botao-tema" class="botao-tema">
+        <span id="icone-tema">🌙</span>
+        <span id="texto-tema">Modo escuro</span>
+      </button>
+    </div>
+  </header>
 
-    <!-- ================= CABEÇALHO ================= -->
+  <main>
+    <section class="pagina-titulo">
+      <div class="container">
+        <span class="pequeno-titulo">NOSSO CANTINHO LITERÁRIO</span>
+        <h1>Nossas <span>leituras.</span></h1>
+        <p>Livro do mês e histórico do clube.</p>
+      </div>
+    </section>
 
-    <header class="cabecalho">
-
-        <div class="container cabecalho-conteudo">
-
-            <a href="index.html" class="logo-texto">
-                Telefone Sem Fio
-            </a>
-
-            <!-- BOTÃO DO MENU MOBILE -->
-
-            <button
-                class="botao-menu"
-                id="botao-menu"
-                aria-label="Abrir menu"
-                aria-expanded="false"
-            >
-                ☰
-            </button>
-
-            <!-- MENU -->
-
-            <nav class="menu" id="menu">
-
-                <a href="index.html#inicio">Início</a>
-
-                <a href="index.html#clube">O Clube</a>
-
-                <a href="leituras.html">Leituras</a>
-
-                <a href="index.html#encontros">Encontros</a>
-
-                <a href="index.html#contato">Contato</a>
-
-            </nav>
-
-            <!-- BOTÃO CLARO / ESCURO -->
-
-            <button id="botao-tema" class="botao-tema">
-
-                <span id="icone-tema">🌙</span>
-
-                <span id="texto-tema">
-                    Modo escuro
-                </span>
-
-            </button>
-
+    <section class="secao secao-branca-selos">
+      <div class="container">
+        <div class="titulo-secao">
+          <span>LEITURA DO MÊS</span>
+          <h2>O que estamos lendo?</h2>
         </div>
-
-    </header>
-
-
-    <main>
-
-        <!-- ================= TÍTULO DA PÁGINA ================= -->
-
-        <section class="pagina-titulo">
-
-            <div class="container">
-
-                <span class="pequeno-titulo">
-                    NOSSO CANTINHO LITERÁRIO
-                </span>
-
-                <h1>
-                    Nossas
-                    <span>leituras.</span>
-                </h1>
-
-                <p>
-                    Um espaço para acompanhar o livro do mês
-                    e relembrar as histórias que já compartilhamos.
-                </p>
-
+        <article class="livro-detalhado">
+          <div class="capa-grande">
+            <img src="capas livros/trono_de_vidro.jpg" alt="Capa do livro Trono de Vidro">
+          </div>
+          <div class="livro-detalhado-info">
+            <span class="etiqueta-livro">JANEIRO</span>
+            <h3>Trono de Vidro</h3>
+            <p class="autora-livro">Autora: Sarah J. Maas</p>
+            <p>Celaena Sardothien entra em uma competição mortal no castelo de vidro em busca da liberdade.</p>
+            <div class="downloads-livro">
+              <a href="downloads/trono_de_vidro_sjm.epub" download class="botao-download">ePub</a>
+              <a href="downloads/trono_de_vidro_sjmpdf.pdf" download class="botao-download">PDF</a>
             </div>
-
-        </section>
-
-
-        <!-- ================= LIVRO DO MÊS ================= -->
-
-        <section>
-
-            <div class="container">
-
-                <div class="titulo-secao">
-
-                    <span>LEITURA DO MÊS</span>
-
-                    <h2>O que estamos lendo?</h2>
-
-                    <p>
-                        Conheça o livro escolhido para a nossa
-                        leitura deste mês.
-                    </p>
-
-                </div>
-
-                <article class="livro-detalhado">
-
-                    <div class="capa-grande">
-
-                        <img
-                            src="capas livros/trono_de_vidro.jpg"
-                            alt="Capa do livro Trono de Vidro"
-                        >
-
-                    </div>
-
-                    <div class="livro-detalhado-info">
-
-                        <span class="etiqueta-livro">
-                            LEITURA DE JANEIRO
-                        </span>
-
-                        <h3>Trono de Vidro</h3>
-
-                        <p class="autora-livro">
-                            Autor: Sarah J. Maas
-                        </p>
-
-                        <p class="texto-sinopse">
-                            Em um reino onde a magia foi banida, a temida assassina
-                            Celaena Sardothien recebe a chance de conquistar sua
-                            liberdade após um ano presa nas minas de sal de Endovier.
-                            Para isso, ela precisa derrotar 23 criminosos, ladrões
-                            e guerreiros em uma competição mortal e se tornar a
-                            campeã do rei. Mas, entre intrigas da corte e assassinatos
-                            misteriosos no castelo de vidro, Celaena descobre que
-                            uma força sombria está à espreita.
-                        </p>
-
-                        <div class="downloads-livro">
-
-                            <a
-                                href="downloads/trono_de_vidro_sjm.epub"
-                                download
-                                class="botao-download"
-                            >
-                                📥 ePub
-                            </a>
-
-                            <a
-                                href="downloads/trono_de_vidro_sjmpdf.pdf"
-                                download
-                                class="botao-download"
-                            >
-                                📄 PDF
-                            </a>
-
-                        </div>
-
-                        <div class="informacoes-livro">
-
-                            <span>📚 Clube do Livro</span>
-
-                            <span>🗓️ Leitura atual</span>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
+            <div class="informacoes-livro">
+              <span>Clube do Livro</span>
+              <span>Leitura atual</span>
             </div>
-
-        </section>
-
-
-        <!-- ================= LIVROS ANTERIORES ================= -->
-
-        <section id="fundo-pagina">
-
-            <section class="secao secao-destaque">
-
-                <div class="container">
-
-                    <div class="titulo-secao">
-
-                        <span>NOSSO HISTÓRICO</span>
-
-                        <h2>Livros que já lemos</h2>
-
-                        <p>
-                            Relembre as histórias que fizeram parte
-                            da nossa caminhada literária.
-                        </p>
-
-                    </div>
-
-
-                    <!-- TODOS OS LIVROS FICAM DENTRO DESTA DIV -->
-
-                    <div class="historico-livros">
-
-
-                        <!-- LIVRO DE DEZEMBRO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/um_encontro_com_holly.jpg"
-                                    alt="Capa do livro Um Encontro com Holly"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE DEZEMBRO</span>
-
-                                <h3>Um Encontro com Holly</h3>
-
-                                <p class="texto-sinopse">
-                                    Em clima natalino, uma comédia romântica leve
-                                    e envolvente sobre segundas chances, afeto e
-                                    encontros inesperados que transformam o fim
-                                    de ano. Entre momentos divertidos e repletos
-                                    de emoção, o livro traz a escrita acolhedora
-                                    de Brittainy C. Cherry para aquecer o coração.
-                                </p>
-
-                                <div class="downloads-livro">
-
-                                    <a
-                                        href="downloads/um_encontron_com_holly_brittany_cherry.epub"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📥 ePub
-                                    </a>
-
-                                    <a
-                                        href="downloads/quando_carla_madeira_pdf.pdf"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📄 PDF
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- LIVRO DE NOVEMBRO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/Livro - Quando.jpg"
-                                    alt="Capa do livro Quando"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE NOVEMBRO</span>
-
-                                <h3>Quando</h3>
-
-                                <p class="texto-sinopse">
-                                    Entre 1986 e 2006, Viridiana carrega uma
-                                    culpa silenciosa enquanto tenta proteger
-                                    o filho Tito e lidar com conflitos familiares
-                                    e preconceitos da época. Com a escrita intensa
-                                    de Carla Madeira, o romance investiga
-                                    maternidade, segredos e perdão.
-                                </p>
-
-                                <div class="downloads-livro">
-
-                                    <a
-                                        href="downloads/quando_carla_madeira.epub"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📥 ePub
-                                    </a>
-
-                                    <a
-                                        href="downloads/quando_carla_madeira_pdf.pdf"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📄 PDF
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- LIVRO DE OUTUBRO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/Paciente Silenciosa.jpg"
-                                    alt="Capa do livro A Paciente Silenciosa"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE OUTUBRO</span>
-
-                                <h3>A Paciente Silenciosa</h3>
-
-                                <p class="texto-sinopse">
-                                    A pintora Alicia Berenson perde a fala após
-                                    matar o marido a tiros sem motivo aparente
-                                    e é internada em um hospital psiquiátrico.
-                                    Anos depois, o psicoterapeuta forense
-                                    Theo Faber consegue trabalhar no local
-                                    obcecado por fazê-la falar, mas a investigação
-                                    coloca sua própria vida em risco e aponta
-                                    para segredos sombrios.
-                                </p>
-
-                                <div class="downloads-livro">
-
-                                    <a
-                                        href="downloads/A Paciente Silenciosa - Alex Michaelides.epub"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📥 ePub
-                                    </a>
-
-                                    <a
-                                        href="downloads/A Paciente Silenciosa – Alex Michaelides.pdf"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📄 PDF
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- LIVRO DE SETEMBRO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/sorte no amor _Lynn Painter _livro romance.jpg"
-                                    alt="Capa do livro Sorte no Amor"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE SETEMBRO</span>
-
-                                <h3>Sorte no Amor</h3>
-
-                                <p class="texto-sinopse">
-                                    Após levar um fora, Hallie se conecta
-                                    instantaneamente com Jack em um casamento
-                                    e passa a noite com ele. Envergonhada,
-                                    ela vai embora de mansinho na manhã
-                                    seguinte sem se despedir.
-                                </p>
-
-                                <div class="downloads-livro">
-
-                                    <a
-                                        href="downloads/Sorte no amor - Lynn Painter.epub"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📥 ePub
-                                    </a>
-
-                                    <a
-                                        href="downloads/Sorte No Amor.pdf"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📄 PDF
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- LIVRO DE JULHO/AGOSTO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/o portal.jpg"
-                                    alt="Capa do livro O Portal: Filha de Anandi"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE JULHO/AGOSTO</span>
-
-                                <h3>O Portal: Filha de Anandi</h3>
-
-                                <p class="texto-sinopse">
-                                    Hannah Maël, uma princesa exilada que teve
-                                    sua família destruída pela dinastia rival
-                                    Rariff, retorna após dez anos para infiltrar-se
-                                    na fortaleza inimiga e impedir uma profecia.
-                                    Fingindo ser dócil para cumprir sua missão,
-                                    ela acaba se envolvendo em uma perigosa
-                                    atração com Noa Rariff. Dividida entre a
-                                    guerra iminente e a paixão pelo herdeiro
-                                    do clã rival, Hannah precisa decidir se pode
-                                    confiar em seu coração sem condenar todos
-                                    os clãs.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- LIVRO DE JUNHO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/Livro_ A babá.jpg"
-                                    alt="Capa do livro A Babá"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE JUNHO</span>
-
-                                <h3>A Babá</h3>
-
-                                <p class="texto-sinopse">
-                                    Cassie Evans, uma babá falida, descobre
-                                    que seu novo e irresistível chefe viúvo
-                                    é, na verdade, seu antigo e misterioso
-                                    cliente do OnlyFans.
-                                </p>
-
-                                <div class="downloads-livro">
-
-                                    <a
-                                        href="downloads/A Babá - Lana Ferguson.epub"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📥 ePub
-                                    </a>
-
-                                    <a
-                                        href="downloads/A baba - Lana Ferguson.pdf"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📄 PDF
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                        <!-- LIVRO DE MAIO -->
-
-                        <article class="historico-card">
-
-                            <div class="capa-historico">
-
-                                <img
-                                    src="capas livros/o lado feio do amor.jpg"
-                                    alt="Capa do livro O Lado Feio do Amor"
-                                >
-
-                            </div>
-
-                            <div class="historico-info">
-
-                                <span>LEITURA DE MAIO</span>
-
-                                <h3>O Lado Feio do Amor</h3>
-
-                                <p class="texto-sinopse">
-                                    Uma história intensa sobre paixão e dores
-                                    do passado, onde Tate e Miles tentam manter
-                                    uma relação apenas física até que os
-                                    sentimentos mudam as regras.
-                                </p>
-
-                                <div class="downloads-livro">
-
-                                    <a
-                                        href="downloads/O lado feio do amor - Colleen Hoover.epub"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📥 ePub
-                                    </a>
-
-                                    <a
-                                        href="downloads/8 - O Lado Feio do Amor - Colleen Hoover (oficial).pdf"
-                                        download
-                                        class="botao-download"
-                                    >
-                                        📄 PDF
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </article>
-
-
-                    </div>
-                    <!-- FIM DA LISTA DE LIVROS -->
-
-                </div>
-
-            </section>
-
-        </section>
-
-
-        <!-- ================= FRASE FINAL ================= -->
-
-        <section class="secao frase-final">
-
-            <div class="container">
-
-                <h2>
-                    Cada livro é uma nova conversa.
-                </h2>
-
-                <p>
-                    E toda conversa pode aproximar ainda mais.
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- ================= RODAPÉ ================= -->
-
-    <footer class="rodape">
-
-        <div class="container rodape-conteudo">
-
-            <p>
-                © 2026 Telefone Sem Fio
-            </p>
-
-            <p>
-                Histórias que aproximam.
-            </p>
-
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao secao-destaque">
+      <div class="container">
+        <div class="titulo-secao">
+          <span>NOSSO HISTÓRICO</span>
+          <h2>Livros que já lemos</h2>
         </div>
+        <div class="historico-livros">
+          <article class="historico-card">
+            <div class="capa-historico"><img src="capas livros/um_encontro_com_holly.jpg" alt="Um Encontro com Holly"></div>
+            <div class="historico-info">
+              <span>DEZEMBRO</span>
+              <h3>Um Encontro com Holly</h3>
+              <p>Romance natalino de Brittainy C. Cherry.</p>
+            </div>
+          </article>
+          <article class="historico-card">
+            <div class="capa-historico"><img src="capas livros/Livro Quando.jpg" alt="Quando"></div>
+            <div class="historico-info">
+              <span>NOVEMBRO</span>
+              <h3>Quando</h3>
+              <p>Drama familiar de Carla Madeira.</p>
+            </div>
+          </article>
+          <article class="historico-card">
+            <div class="capa-historico"><img src="capas livros/Paciente Silenciosa.jpg" alt="A Paciente Silenciosa"></div>
+            <div class="historico-info">
+              <span>OUTUBRO</span>
+              <h3>A Paciente Silenciosa</h3>
+              <p>Suspense psicológico de Alex Michaelides.</p>
+            </div>
+          </article>
+          <article class="historico-card">
+            <div class="capa-historico"><img src="capas livros/sorte no amor Lynn Painter livro romance.jpg" alt="Sorte no Amor"></div>
+            <div class="historico-info">
+              <span>SETEMBRO</span>
+              <h3>Sorte no Amor</h3>
+              <p>Comédia romântica de Lynn Painter.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </footer>
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <p>2027 Telefone Sem Fio</p>
+      <p>Histórias que aproximam.</p>
+    </div>
+  </footer>
 
-
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
-
 </html>
