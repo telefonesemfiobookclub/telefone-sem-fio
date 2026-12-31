@@ -4,7 +4,7 @@
   const TOTAL_PADRAO = 432;
   const EMOJIS = ["❤️", "🔥", "😭", "😮", "👏", "🤔", "😂", "📚", "✨", "🗡️"];
 
-  const SUPABASE_URL = "https://xvmrixjykubephyyjeco.supabase.co";
+  const SUPABASE_URL = "https://xvrmixjykubephyyjeco.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_USzimKD0i6zLWA8a8xb3lA_D7hwJ1Iy";
 
   const STORAGE_AUTH = "tsf_membro_auth_2027";
