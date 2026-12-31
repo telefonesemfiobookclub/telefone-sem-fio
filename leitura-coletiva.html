@@ -41,6 +41,17 @@
       </section>
 
       <section id="area-coletiva" style="display:none;">
+        <div id="banner-conclusao" class="cartao" style="display:none; margin-bottom:22px; border-left:5px solid var(--verde); background:var(--verde-claro);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <span class="etiqueta-livro">LEITURA CONCLUÍDA</span>
+              <h3 style="margin-top:4px;">Parabéns por concluir Trono de Vidro!</h3>
+              <p style="margin:0;">Você chegou a 100% da leitura. Seus comentários agora exibem o selo de concluído.</p>
+            </div>
+            <button id="btn-fogos-novamente" class="botao botao-secundario" type="button">Soltar fogos</button>
+          </div>
+        </div>
+
         <div class="cartao" style="margin-bottom:22px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
             <div>
@@ -49,10 +60,17 @@
             </div>
             <button id="btn-sair" class="botao-tema" type="button">Sair</button>
           </div>
+
           <div style="margin-top:18px;">
-            <label for="input-progresso"><strong>Meu progresso:</strong> <span id="valor-progresso">0%</span></label>
-            <div style="display:flex; gap:12px; align-items:center; margin-top:8px; flex-wrap:wrap;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <label for="input-progresso"><strong>Meu progresso:</strong> <span id="valor-progresso">0%</span></label>
+              <small id="resumo-pagina" style="color:var(--texto-claro);">Página 0 de 432</small>
+            </div>
+
+            <div style="display:flex; gap:12px; align-items:center; margin-top:10px; flex-wrap:wrap;">
               <input type="range" id="input-progresso" min="0" max="100" value="0" style="flex:1; min-width:180px;">
+              <input type="number" id="input-pagina" min="0" max="432" placeholder="Pág." aria-label="Página atual" style="width:96px; padding:10px; border-radius:10px; border:1px solid var(--borda); background:var(--creme); color:var(--texto);">
+              <input type="number" id="input-total-paginas" min="1" value="432" aria-label="Total de páginas" style="width:96px; padding:10px; border-radius:10px; border:1px solid var(--borda); background:var(--creme); color:var(--texto);">
               <button id="btn-salvar-progresso" class="botao botao-secundario" type="button">Atualizar progresso</button>
             </div>
           </div>
